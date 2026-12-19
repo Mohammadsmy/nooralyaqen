@@ -41,7 +41,7 @@ export default function IsraMirajAdmin() {
       </p>
       <div className="mt-8">
         {!configured ? (
-          <p className="card">لم تُضبط قاعدة البيانات بعد: أضف VITE_SUPABASE_URL و VITE_SUPABASE_ANON_KEY في إعدادات Vercel.</p>
+          <p className="card">لم تُضبط قاعدة البيانات بعد.</p>
         ) : session === undefined ? (
           <p role="status">جارٍ التحميل…</p>
         ) : !session ? (
