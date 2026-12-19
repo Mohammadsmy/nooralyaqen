@@ -124,7 +124,7 @@
 
 /* delight */
 .isra .rank{flex-basis:100%;color:var(--teal);font-weight:700}
-.isra .node{fill:#18225a;stroke:#f2c14e;stroke-opacity:.6;stroke-width:2;transition:fill .4s}
+.isra .node{fill:#18225a;fill-opacity:.85;stroke:#f2c14e;stroke-opacity:.8;stroke-width:6;transition:fill .4s}
 .isra .node.lit{fill:#f2c14e;stroke:#fff6cf;filter:drop-shadow(0 0 6px #f2c14e)}
 .isra .stars{color:var(--gold);letter-spacing:2px;font-size:16px}
 .isra .bigstars{font-size:40px;color:var(--gold);letter-spacing:6px;line-height:1.2;margin-top:6px;text-shadow:0 0 18px rgba(242,193,78,.6);animation:isra-pop .6s cubic-bezier(.3,1.6,.5,1)}
@@ -150,3 +150,12 @@
 .isra .cert-rank{font-family:"Reem Kufi";font-size:24px;color:var(--gold)!important}
 .isra .cert-v{font-size:20px;color:var(--gold)!important}
 .isra .cert-d{font-size:14px}
+
+/* hero art */
+.isra .art svg{filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.isra .tw{animation:isra-tw 3.2s ease-in-out infinite}
+@keyframes isra-tw{0%,100%{opacity:.35}50%{opacity:1}}
+.isra .ia-spark{animation:isra-spark 3.5s linear infinite}
+@keyframes isra-spark{from{stroke-dashoffset:610}to{stroke-dashoffset:0}}
+.isra .ia-rays{transform-origin:438px 58px;animation:isra-spin 40s linear infinite}
+@keyframes isra-spin{to{transform:rotate(360deg)}}
