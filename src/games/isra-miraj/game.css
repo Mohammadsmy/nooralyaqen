@@ -124,7 +124,7 @@
 
 /* delight */
 .isra .rank{flex-basis:100%;color:var(--teal);font-weight:700}
-.isra .node{fill:#18225a;stroke:#f2c14e;stroke-opacity:.6;stroke-width:2;transition:fill .4s}
+.isra .node{fill:#18225a;fill-opacity:.85;stroke:#f2c14e;stroke-opacity:.8;stroke-width:6;transition:fill .4s}
 .isra .node.lit{fill:#f2c14e;stroke:#fff6cf;filter:drop-shadow(0 0 6px #f2c14e)}
 .isra .stars{color:var(--gold);letter-spacing:2px;font-size:16px}
 .isra .bigstars{font-size:40px;color:var(--gold);letter-spacing:6px;line-height:1.2;margin-top:6px;text-shadow:0 0 18px rgba(242,193,78,.6);animation:isra-pop .6s cubic-bezier(.3,1.6,.5,1)}
