@@ -1,0 +1,152 @@
+/* Isra wal Mi'raj game. Everything is scoped under .isra so it cannot leak into the site. */
+.isra{--bg:#0a0f2c;--bg2:#121a46;--card:#18225a;--ink:#f6f0df;--mute:#c9c6dc;--gold:#f2c14e;--teal:#3fd2c4;--red:#ff7b7b;--line:rgba(242,193,78,.32);
+  color-scheme:dark;color:var(--ink);font:17px/1.7 "Readex Pro",system-ui,sans-serif;text-align:start}
+.isra *{box-sizing:border-box;min-width:0}
+.isra-page{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);padding-bottom:24px}
+.isra-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.isra h1,.isra h2,.isra h3{font-family:"Reem Kufi","Readex Pro",sans-serif;line-height:1.25;margin:0;font-weight:700}
+.isra p{margin:0}
+.isra .q{font-family:Amiri,serif}
+.isra button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;color:inherit}
+.isra button:disabled{cursor:default}
+.isra button:focus-visible,.isra input:focus-visible,.isra a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.isra .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.isra .btn{background:var(--gold);color:#1b1404;font-weight:700}
+.isra .btn2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(hover:hover){.isra .btn2:hover,.isra .opt:hover{border-color:var(--gold)}.isra .st:hover{transform:translateY(-3px);border-color:var(--gold)}}
+.isra .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.isra .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:36px 0 20px}
+.isra .hero .t{font-family:Amiri,serif;font-size:clamp(40px,7vw,68px);color:var(--gold);line-height:1.3}
+.isra .hero h1{font-size:clamp(24px,3.6vw,34px);margin:0 0 12px}
+.isra .hero p{color:var(--mute);max-width:56ch;margin:0 0 18px}
+.isra .player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(18,26,70,.8);border:1px solid var(--line);border-radius:16px;padding:12px}
+.isra .player input{flex:1 1 160px;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.isra .player input::placeholder{color:#9c99b8}
+.isra .total{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px}
+.isra .total b{font-size:42px;color:var(--gold);font-family:"Reem Kufi"}
+.isra .art svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.isra .hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0 8px}.isra .art{max-width:460px;margin:0 auto;width:100%}}
+@media(max-width:480px){.isra .wrap{padding:0 14px}.isra .hero .t{font-size:44px}.isra .total b{font-size:36px}.isra .player .btn{flex:1 1 100%}.isra .sec{padding:20px 0}}
+
+/* stations */
+.isra .sec{padding:30px 0}
+.isra .sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.isra .sub{color:var(--mute);margin:0 0 20px}
+.isra .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+.isra .st{width:100%;height:100%;text-align:start;background:linear-gradient(160deg,var(--card),var(--bg2));color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px;align-content:start;transition:transform .15s,border-color .15s}
+.isra .st .n{width:46px;height:46px;display:grid;place-items:center;font-family:"Reem Kufi";font-size:20px;color:#1b1404;background:var(--gold);clip-path:polygon(50% 0,64% 15%,85% 15%,85% 36%,100% 50%,85% 64%,85% 85%,64% 85%,50% 100%,36% 85%,15% 85%,15% 64%,0 50%,15% 36%,15% 15%,36% 15%)}
+.isra .st h3{font-size:22px}
+.isra .st p{margin:0;color:var(--mute);font-size:15px}
+.isra .st .best{font-size:14px;color:var(--teal);font-weight:500}
+.isra .st.ok{border-color:var(--teal)}
+
+/* boards */
+.isra .boards{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.isra .boards{grid-template-columns:minmax(0,1fr)}}
+.isra .panel{background:rgba(18,26,70,.85);border:1px solid var(--line);border-radius:18px;padding:18px}
+.isra .tabs{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.isra .tabs button{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.isra .tabs button[aria-pressed=true]{background:var(--gold);color:#1b1404;font-weight:700}
+.isra .lb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.isra .lb li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.isra .lb li:nth-child(1){background:rgba(242,193,78,.2)}.isra .lb li:nth-child(2){background:rgba(242,193,78,.12)}.isra .lb li:nth-child(3){background:rgba(242,193,78,.07)}
+.isra .lb li.me{outline:2px solid var(--teal);outline-offset:-2px}
+.isra .lb .r{font-family:"Reem Kufi";color:var(--gold);font-size:18px}
+.isra .lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.isra .lb .sc{font-weight:700}
+.isra .lb small{color:var(--mute)}
+.isra .note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.isra .facts{margin:0;padding-inline-start:20px;display:grid;gap:8px;color:var(--mute);list-style:disc}
+.isra .facts b{color:var(--ink)}
+.isra .foot{padding:20px 0 16px;color:var(--mute);font-size:15px}
+.isra .foot a{color:var(--gold)}
+
+/* modal */
+.isra-modal{position:fixed;inset:0;background:#070b24;display:none;z-index:100;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.isra-modal.on{display:block}
+.isra .mbox{max-width:900px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.isra .mhead{position:sticky;top:0;z-index:2;background:#070b24;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-bottom:4px}
+.isra .mhead h2{font-size:clamp(20px,3.5vw,32px);flex:1 1 100%}
+@media(min-width:640px){.isra .mhead h2{flex:1 1 220px}}
+.isra .mhead .sp{flex:1}
+.isra .mhead button{min-height:44px;padding:8px 14px}
+.isra .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700}
+.isra .pill.g{color:var(--gold)}
+.isra .stage{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:18px;padding:16px;min-height:300px}
+@media(max-width:480px){.isra .stage{padding:12px;border-radius:14px}.isra .chip{font-size:22px;padding:6px 12px}.isra .result .big{font-size:56px}.isra .opts{grid-template-columns:minmax(0,1fr)}}
+.isra button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.isra .intro{color:var(--mute);margin:0 0 12px}
+.isra .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.isra .opt{background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:start;font-weight:500}
+.isra .opt.good{background:#13584f;border-color:var(--teal)}
+.isra .opt.bad{background:#5a1f2b;border-color:var(--red)}
+.isra .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:center}
+.isra .chip{background:var(--card);color:var(--ink);border:1px solid var(--line);font-family:Amiri,serif;font-size:24px;line-height:1.6;padding:8px 16px}
+.isra .shake{animation:isra-sh .35s}
+@keyframes isra-sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.isra .verse{min-height:70px;font-family:Amiri,serif;font-size:clamp(24px,4vw,32px);line-height:1.9;color:var(--gold);text-align:center;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.isra .tl{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px;counter-reset:t}
+.isra .tl li{counter-increment:t;background:#13584f;border-radius:10px;padding:8px 12px}
+.isra .tl li::before{content:counter(t) ". ";color:var(--gold);font-weight:700}
+.isra .tower{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.isra .tower span{height:12px;border-radius:6px;background:rgba(255,255,255,.12)}
+.isra .tower span.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.isra .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.isra .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.isra .cd{aspect-ratio:3/4;padding:6px;font-size:15px;font-weight:500;color:var(--ink);border:1px solid var(--line);background:var(--card) radial-gradient(circle,rgba(242,193,78,.35) 2px,transparent 3px) 0 0/18px 18px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:420px){.isra .cd{font-size:13px;line-height:1.35;padding:4px}}
+.isra .cd.up{background:#f6f0df;color:#1b1404}
+.isra .cd.m{background:#13584f;color:var(--ink);border-color:var(--teal)}
+.isra .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border-radius:14px;overflow:hidden;background:linear-gradient(to left,#1b2a6b,#f0a24a 18%,#8fd3ff 40%,#e8b16a 65%,#e06a3a 80%,#0e1440);padding:8px}
+.isra .slot{min-height:92px;border-radius:10px;background:rgba(5,8,26,.74);display:grid;align-content:center;justify-items:center;text-align:center;padding:6px;font-size:13px;color:#f1eefa}
+.isra .slot b{font-family:"Reem Kufi";font-size:20px;color:var(--gold)}
+.isra .slot.f{background:rgba(12,70,62,.92)}
+@media(max-width:560px){
+  .isra .day{grid-template-columns:minmax(0,1fr);background:linear-gradient(to bottom,#1b2a6b,#f0a24a 18%,#8fd3ff 40%,#e8b16a 65%,#e06a3a 80%,#0e1440)}
+  .isra .slot{min-height:52px;grid-auto-flow:column;gap:10px;justify-content:center}
+  .isra .slot b{font-size:18px}
+}
+.isra .result{text-align:center;padding:20px 8px}
+.isra .result .big{font-family:"Reem Kufi";font-size:64px;color:var(--gold);line-height:1.1}
+.isra .result p{color:var(--mute);max-width:60ch;margin:12px auto}
+.isra .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.isra .fb{min-height:28px;margin-top:10px;color:var(--teal);font-weight:500}
+
+
+@media (prefers-reduced-motion:reduce){.isra *,.isra *::before,.isra *::after,.isra-modal *{animation:none!important;transition:none!important}}
+
+.isra .isra-path{animation:isra-dash 4s linear infinite}
+@keyframes isra-dash{from{stroke-dashoffset:190}to{stroke-dashoffset:0}}
+.isra #snd[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
+@media(max-width:480px){.isra .mhead{gap:6px}.isra .pill{padding:4px 10px;font-size:15px}.isra .mhead button{padding:6px 12px;font-size:15px}}
+
+/* delight */
+.isra .rank{flex-basis:100%;color:var(--teal);font-weight:700}
+.isra .node{fill:#18225a;stroke:#f2c14e;stroke-opacity:.6;stroke-width:2;transition:fill .4s}
+.isra .node.lit{fill:#f2c14e;stroke:#fff6cf;filter:drop-shadow(0 0 6px #f2c14e)}
+.isra .stars{color:var(--gold);letter-spacing:2px;font-size:16px}
+.isra .bigstars{font-size:40px;color:var(--gold);letter-spacing:6px;line-height:1.2;margin-top:6px;text-shadow:0 0 18px rgba(242,193,78,.6);animation:isra-pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes isra-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.isra .result .big{animation:isra-pop .5s .15s both cubic-bezier(.3,1.6,.5,1)}
+.isra .tick{animation:isra-pop .3s}
+.isra .opt,.isra .chip,.isra .cd,.isra .btn,.isra .st{transition:transform .08s,border-color .15s}
+.isra .opt:active,.isra .chip:active,.isra .cd:active,.isra .btn:active,.isra .st:active{transform:scale(.96)}
+.isra .cd{transition:transform .25s,background-color .25s}
+.isra .cd.up{transform:rotateY(0)}
+.isra-modal .confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.isra-modal .popup{position:fixed;z-index:6;transform:translate(-50%,0);font:700 22px "Reem Kufi",sans-serif;color:#f2c14e;text-shadow:0 2px 8px #000;pointer-events:none;animation:isra-up .9s ease-out forwards}
+.isra-modal .popup.neg{color:#ff9b9b}
+@keyframes isra-up{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-60px) scale(1.15)}}
+.isra .cert{background:linear-gradient(135deg,#f2c14e,#fff6cf 40%,#f2c14e);padding:8px;border-radius:18px;max-width:520px;margin:8px auto 0;animation:isra-pop .6s cubic-bezier(.3,1.6,.5,1)}
+.isra .cert-in{background:#0d1438;border-radius:12px;padding:22px 16px;text-align:center;border:1px dashed rgba(242,193,78,.6)}
+.isra .cert-in p{color:var(--mute);margin:6px 0}
+.isra .cert-in b{color:var(--gold)}
+.isra .cert-moon{font-size:40px;color:var(--gold);line-height:1}
+.isra .cert-k{font-family:"Reem Kufi";color:var(--teal)!important;letter-spacing:1px}
+.isra .cert-in h3{font-family:Amiri,serif;font-size:30px;color:var(--gold)}
+.isra .cert-name{font-family:"Reem Kufi";font-size:34px;color:var(--ink)!important;margin:10px 0!important}
+.isra .cert-rank{font-family:"Reem Kufi";font-size:24px;color:var(--gold)!important}
+.isra .cert-v{font-size:20px;color:var(--gold)!important}
+.isra .cert-d{font-size:14px}

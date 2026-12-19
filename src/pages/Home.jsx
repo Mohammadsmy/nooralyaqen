@@ -30,6 +30,7 @@ const TOOLS = [
   { to: '/tasbeeh',      ar: 'التسبيح',        en: 'Tasbeeh',      desc: 'A dhikr counter for the six common phrases. Counts reset every day.' },
   { to: '/adhkar',       ar: 'الأذكار',        en: 'Adhkar',       desc: 'Morning, evening and everyday supplications, each with its source.' },
   { to: '/sahaba',       ar: 'الصحابة',        en: 'Sahaba',       desc: 'Fifteen companions of the Prophet ﷺ: their lives and their words.' },
+  { to: '/isra-miraj',   ar: 'الإسراء والمعراج', en: 'Isra & Mi’raj game', desc: 'A game in six stations for children aged 9–14, in Arabic, with a shared leaderboard.' },
 ]
 
 export default function Home() {
