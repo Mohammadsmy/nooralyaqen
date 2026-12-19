@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
 import Footer from './components/Footer'
@@ -15,6 +15,10 @@ import Sahaba from './pages/Sahaba'
 import NotFound from './pages/NotFound'
 import { PlaceProvider } from './hooks/usePlace'
 import { Analytics } from '@vercel/analytics/react'
+
+const IsraMiraj = lazy(() => import('./pages/IsraMiraj'))
+const IsraMirajAdmin = lazy(() => import('./pages/IsraMirajAdmin'))
+const Loading = () => <p role="status" className="max-w-6xl mx-auto px-4 py-20">…</p>
 
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -50,6 +54,8 @@ export default function App() {
             <Route path="/dua" element={<Navigate to="/adhkar" replace />} />
             <Route path="/logos" element={<Logos />} />
             <Route path="/sahaba" element={<Sahaba />} />
+            <Route path="/isra-miraj" element={<Suspense fallback={<Loading />}><IsraMiraj /></Suspense>} />
+            <Route path="/isra-miraj/admin" element={<Suspense fallback={<Loading />}><IsraMirajAdmin /></Suspense>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
