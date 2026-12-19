@@ -10,8 +10,9 @@ export const PAGE = `
     <p>سِر مع محطات رحلة الإسراء والمعراج، من المسجد الحرام إلى المسجد الأقصى ثم إلى السماوات العلا. في كل محطة لعبة تختبر فهمك، وتجمع فيها النقاط والنجوم، وتضيء طريق الرحلة محطةً بعد محطة. أكمل الست لتنال شهادة الرحلة!</p>
     <form class="player" id="pform" novalidate>
       <label for="pname" class="sr">اسمك</label>
-      <input id="pname" maxlength="20" placeholder="اكتب اسمك" autocomplete="nickname" enterkeyhint="go">
+      <input id="pname" maxlength="20" placeholder="اكتب اسمك" autocomplete="nickname" enterkeyhint="go" required aria-describedby="perr">
       <button class="btn" id="go">ابدأ الرحلة</button>
+      <p class="perr" id="perr" role="alert" hidden>اكتب اسمك أولًا، ثم تبدأ اللعب.</p>
     </form>
     <div class="total"><span>نقاط الرحلة</span><b id="tot">0</b><span id="done" style="color:var(--mute)">0 من 6 محطات</span><span id="rank" class="rank"></span></div>
   </div>

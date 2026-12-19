@@ -68,7 +68,7 @@ export function mountGame(root, board) {
   let store = { players: {}, last: '' }
   try { store = JSON.parse(localStorage.getItem(KEY)) || store } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)) } catch (e) {} }
-  let name = store.last || ''
+  let name = store.last && store.last !== 'ضيف' ? store.last : ''   // no playing as a nameless guest
   $('pname').value = name
   function me() {
     const k = (name || 'ضيف').toLowerCase()
@@ -91,12 +91,28 @@ export function mountGame(root, board) {
     const p = me()
     $('map').innerHTML = STATIONS.map((s, i) => `<li><button type="button" class="st${p.played[i] ? ' ok' : ''}" data-i="${i}"><span class="n" aria-hidden="true">${i + 1}</span><h3><span class="sr">المحطة ${i + 1}: </span>${s.t}</h3><p>${s.d}</p><span class="best">${p.played[i] ? `<span class="stars" aria-label="${starsFor(i, p.best[i])} من 3 نجوم">${starStr(starsFor(i, p.best[i]))}</span> أفضل نتيجة: ${p.best[i]}` : 'لم تُلعب بعد'}</span></button></li>`).join('')
   }
-  on($('map'), 'click', e => { const b = e.target.closest('.st'); if (b) openGame(+b.dataset.i) })
-  on($('pform'), 'submit', e => { e.preventDefault(); setName(); const p = me(); const i = p.played.findIndex(v => !v); openGame(i < 0 ? 0 : i) })
+  on($('map'), 'click', e => { const b = e.target.closest('.st'); if (b && !needName()) openGame(+b.dataset.i) })
+  on($('pform'), 'submit', e => { e.preventDefault(); setName(); if (needName()) return; const p = me(); const i = p.played.findIndex(v => !v); openGame(i < 0 ? 0 : i) })
   on($('pname'), 'change', setName)
+  on($('pname'), 'input', () => { if (cleanName($('pname').value)) showNameError(false) })
+  // A player must write a name before any station opens.
+  function showNameError(on) {
+    $('perr').hidden = !on
+    $('pname').setAttribute('aria-invalid', on ? 'true' : 'false')
+  }
+  function needName() {
+    if (name) return false
+    showNameError(true)
+    $('pname').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    $('pname').focus({ preventScroll: true })
+    return true
+  }
   function setName() {
-    name = cleanName($('pname').value) || 'ضيف'
-    $('pname').value = name; store.last = name; me().name = name; save()
+    const n = cleanName($('pname').value)
+    $('pname').value = n
+    if (!n) return
+    name = n; showNameError(false)
+    store.last = name; me().name = name; save()
     renderTop(); renderBoard(); queuePush()
   }
 
@@ -131,7 +147,7 @@ export function mountGame(root, board) {
     try {
       for (const p of Object.values(store.players)) {
         const t = total(p)
-        if (t <= 0 || (p.sent >= t && p.sentName === p.name)) continue
+        if (t <= 0 || p.name === 'ضيف' || (p.sent >= t && p.sentName === p.name)) continue
         try {
           const id = await board.submit({ playerKey: p.pid, name: p.name, total: t, done: doneCount(p) })
           if (id) { p.rowId = id; myRowIds.add(id) }

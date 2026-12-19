@@ -24,6 +24,8 @@
 .isra .player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(18,26,70,.8);border:1px solid var(--line);border-radius:16px;padding:12px}
 .isra .player input{flex:1 1 160px;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
 .isra .player input::placeholder{color:#9c99b8}
+.isra .player input[aria-invalid="true"]{border-color:#ff8a8a;box-shadow:0 0 0 3px rgba(255,138,138,.25)}
+.isra .perr{flex:1 1 100%;margin:0;color:#ffb3b3;font-weight:700;font-size:16px}
 .isra .total{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px}
 .isra .total b{font-size:42px;color:var(--gold);font-family:"Cairo";font-weight:800}
 .isra .art svg{width:100%;height:auto;display:block}
