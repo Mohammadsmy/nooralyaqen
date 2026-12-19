@@ -1,10 +1,10 @@
 /* Isra wal Mi'raj game. Everything is scoped under .isra so it cannot leak into the site. */
 .isra{--bg:#0a0f2c;--bg2:#121a46;--card:#18225a;--ink:#f6f0df;--mute:#c9c6dc;--gold:#f2c14e;--teal:#3fd2c4;--red:#ff7b7b;--line:rgba(242,193,78,.32);
-  color-scheme:dark;color:var(--ink);font:17px/1.7 "Readex Pro",system-ui,sans-serif;text-align:start}
+  color-scheme:dark;color:var(--ink);font:500 17px/1.8 "Cairo",system-ui,sans-serif;text-align:start}
 .isra *{box-sizing:border-box;min-width:0}
 .isra-page{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);padding-bottom:24px}
 .isra-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.isra h1,.isra h2,.isra h3{font-family:"Reem Kufi","Readex Pro",sans-serif;line-height:1.25;margin:0;font-weight:700}
+.isra h1,.isra h2,.isra h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0;font-weight:800}
 .isra p{margin:0}
 .isra .q{font-family:Amiri,serif}
 .isra button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;color:inherit}
@@ -25,7 +25,7 @@
 .isra .player input{flex:1 1 160px;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
 .isra .player input::placeholder{color:#9c99b8}
 .isra .total{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px}
-.isra .total b{font-size:42px;color:var(--gold);font-family:"Reem Kufi"}
+.isra .total b{font-size:42px;color:var(--gold);font-family:"Cairo";font-weight:800}
 .isra .art svg{width:100%;height:auto;display:block}
 @media(max-width:820px){.isra .hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0 8px}.isra .art{max-width:460px;margin:0 auto;width:100%}}
 @media(max-width:480px){.isra .wrap{padding:0 14px}.isra .hero .t{font-size:44px}.isra .total b{font-size:36px}.isra .player .btn{flex:1 1 100%}.isra .sec{padding:20px 0}}
@@ -36,10 +36,10 @@
 .isra .sub{color:var(--mute);margin:0 0 20px}
 .isra .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;list-style:none;margin:0;padding:0}
 .isra .st{width:100%;height:100%;text-align:start;background:linear-gradient(160deg,var(--card),var(--bg2));color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px;align-content:start;transition:transform .15s,border-color .15s}
-.isra .st .n{width:46px;height:46px;display:grid;place-items:center;font-family:"Reem Kufi";font-size:20px;color:#1b1404;background:var(--gold);clip-path:polygon(50% 0,64% 15%,85% 15%,85% 36%,100% 50%,85% 64%,85% 85%,64% 85%,50% 100%,36% 85%,15% 85%,15% 64%,0 50%,15% 36%,15% 15%,36% 15%)}
+.isra .st .n{width:46px;height:46px;display:grid;place-items:center;font-family:"Cairo";font-weight:800;font-size:20px;color:#1b1404;background:var(--gold);clip-path:polygon(50% 0,64% 15%,85% 15%,85% 36%,100% 50%,85% 64%,85% 85%,64% 85%,50% 100%,36% 85%,15% 85%,15% 64%,0 50%,15% 36%,15% 15%,36% 15%)}
 .isra .st h3{font-size:22px}
-.isra .st p{margin:0;color:var(--mute);font-size:15px}
-.isra .st .best{font-size:14px;color:var(--teal);font-weight:500}
+.isra .st p{margin:0;color:var(--mute);font-size:16px;line-height:1.75}
+.isra .st .best{font-size:15px;color:var(--teal);font-weight:500}
 .isra .st.ok{border-color:var(--teal)}
 
 /* boards */
@@ -53,14 +53,14 @@
 .isra .lb li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
 .isra .lb li:nth-child(1){background:rgba(242,193,78,.2)}.isra .lb li:nth-child(2){background:rgba(242,193,78,.12)}.isra .lb li:nth-child(3){background:rgba(242,193,78,.07)}
 .isra .lb li.me{outline:2px solid var(--teal);outline-offset:-2px}
-.isra .lb .r{font-family:"Reem Kufi";color:var(--gold);font-size:18px}
+.isra .lb .r{font-family:"Cairo";font-weight:800;color:var(--gold);font-size:18px}
 .isra .lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .isra .lb .sc{font-weight:700}
 .isra .lb small{color:var(--mute)}
-.isra .note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.isra .note{color:var(--mute);font-size:15px;margin:10px 0 0}
 .isra .facts{margin:0;padding-inline-start:20px;display:grid;gap:8px;color:var(--mute);list-style:disc}
 .isra .facts b{color:var(--ink)}
-.isra .foot{padding:20px 0 16px;color:var(--mute);font-size:15px}
+.isra .foot{padding:20px 0 16px;color:var(--mute);font-size:16px}
 .isra .foot a{color:var(--gold)}
 
 /* modal */
@@ -95,13 +95,13 @@
 .isra .tower span.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .isra .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.isra .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-.isra .cd{aspect-ratio:3/4;padding:6px;font-size:15px;font-weight:500;color:var(--ink);border:1px solid var(--line);background:var(--card) radial-gradient(circle,rgba(242,193,78,.35) 2px,transparent 3px) 0 0/18px 18px;line-height:1.45;overflow-wrap:anywhere}
-@media(max-width:420px){.isra .cd{font-size:13px;line-height:1.35;padding:4px}}
+.isra .cd{aspect-ratio:3/4;padding:6px;font-size:16px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--card) radial-gradient(circle,rgba(242,193,78,.35) 2px,transparent 3px) 0 0/18px 18px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:420px){.isra .cd{font-size:14px;line-height:1.4;padding:4px}}
 .isra .cd.up{background:#f6f0df;color:#1b1404}
 .isra .cd.m{background:#13584f;color:var(--ink);border-color:var(--teal)}
 .isra .day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border-radius:14px;overflow:hidden;background:linear-gradient(to left,#1b2a6b,#f0a24a 18%,#8fd3ff 40%,#e8b16a 65%,#e06a3a 80%,#0e1440);padding:8px}
-.isra .slot{min-height:92px;border-radius:10px;background:rgba(5,8,26,.74);display:grid;align-content:center;justify-items:center;text-align:center;padding:6px;font-size:13px;color:#f1eefa}
-.isra .slot b{font-family:"Reem Kufi";font-size:20px;color:var(--gold)}
+.isra .slot{min-height:92px;border-radius:10px;background:rgba(5,8,26,.74);display:grid;align-content:center;justify-items:center;text-align:center;padding:6px;font-size:14px;font-weight:600;color:#f1eefa}
+.isra .slot b{font-family:"Cairo";font-weight:800;font-size:20px;color:var(--gold)}
 .isra .slot.f{background:rgba(12,70,62,.92)}
 @media(max-width:560px){
   .isra .day{grid-template-columns:minmax(0,1fr);background:linear-gradient(to bottom,#1b2a6b,#f0a24a 18%,#8fd3ff 40%,#e8b16a 65%,#e06a3a 80%,#0e1440)}
@@ -109,7 +109,7 @@
   .isra .slot b{font-size:18px}
 }
 .isra .result{text-align:center;padding:20px 8px}
-.isra .result .big{font-family:"Reem Kufi";font-size:64px;color:var(--gold);line-height:1.1}
+.isra .result .big{font-family:"Cairo";font-weight:800;font-size:64px;color:var(--gold);line-height:1.1}
 .isra .result p{color:var(--mute);max-width:60ch;margin:12px auto}
 .isra .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .isra .fb{min-height:28px;margin-top:10px;color:var(--teal);font-weight:500}
@@ -136,7 +136,7 @@
 .isra .cd{transition:transform .25s,background-color .25s}
 .isra .cd.up{transform:rotateY(0)}
 .isra-modal .confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
-.isra-modal .popup{position:fixed;z-index:6;transform:translate(-50%,0);font:700 22px "Reem Kufi",sans-serif;color:#f2c14e;text-shadow:0 2px 8px #000;pointer-events:none;animation:isra-up .9s ease-out forwards}
+.isra-modal .popup{position:fixed;z-index:6;transform:translate(-50%,0);font:800 22px "Cairo",sans-serif;color:#f2c14e;text-shadow:0 2px 8px #000;pointer-events:none;animation:isra-up .9s ease-out forwards}
 .isra-modal .popup.neg{color:#ff9b9b}
 @keyframes isra-up{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-60px) scale(1.15)}}
 .isra .cert{background:linear-gradient(135deg,#f2c14e,#fff6cf 40%,#f2c14e);padding:8px;border-radius:18px;max-width:520px;margin:8px auto 0;animation:isra-pop .6s cubic-bezier(.3,1.6,.5,1)}
@@ -144,12 +144,12 @@
 .isra .cert-in p{color:var(--mute);margin:6px 0}
 .isra .cert-in b{color:var(--gold)}
 .isra .cert-moon{font-size:40px;color:var(--gold);line-height:1}
-.isra .cert-k{font-family:"Reem Kufi";color:var(--teal)!important;letter-spacing:1px}
+.isra .cert-k{font-family:"Cairo";font-weight:800;color:var(--teal)!important;letter-spacing:1px}
 .isra .cert-in h3{font-family:Amiri,serif;font-size:30px;color:var(--gold)}
-.isra .cert-name{font-family:"Reem Kufi";font-size:34px;color:var(--ink)!important;margin:10px 0!important}
-.isra .cert-rank{font-family:"Reem Kufi";font-size:24px;color:var(--gold)!important}
+.isra .cert-name{font-family:"Cairo";font-weight:800;font-size:34px;color:var(--ink)!important;margin:10px 0!important}
+.isra .cert-rank{font-family:"Cairo";font-weight:800;font-size:24px;color:var(--gold)!important}
 .isra .cert-v{font-size:20px;color:var(--gold)!important}
-.isra .cert-d{font-size:14px}
+.isra .cert-d{font-size:15px}
 
 /* hero art */
 .isra .art svg{filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
