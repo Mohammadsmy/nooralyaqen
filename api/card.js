@@ -3,7 +3,6 @@ import { FONT_B64 } from './_font.js'
 import { FONT_BOLD_B64 } from './_fontBold.js'
 import { LABELS, AR_LABEL, SITE_HOST, postAt } from '../src/data/posts.js'
 
-export const config = { runtime: 'edge' }
 
 function h(type, props, ...children) {
   const c = children.filter(x => x != null && x !== false)
@@ -35,8 +34,8 @@ function arabicLine(text, style) {
     ...text.split(' ').map(w => h('span', { style: { display:'flex' } }, w)))
 }
 
-export default async function handler(req) {
-  const { searchParams } = new URL(req.url)
+export async function GET(req) {
+  const { searchParams } = new URL(req.url, 'https://' + SITE_HOST)
 
   // Only the reviewed posts can be drawn: text is never taken from the address.
   const post = postAt(searchParams.get('i') ?? '0')
