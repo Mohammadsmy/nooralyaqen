@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { to: '/tasbeeh',      ar: 'التسبيح',      en: 'Tasbeeh' },
   { to: '/adhkar',       ar: 'الأذكار',      en: 'Adhkar' },
   { to: '/sahaba',       ar: 'الصحابة',      en: 'Sahaba' },
+  { to: '/isra-miraj',   ar: 'لعبة الإسراء والمعراج', en: 'Isra & Mi’raj game' },
 ]
 
 export default function Navbar({ dark, setDark }) {
@@ -29,7 +30,7 @@ export default function Navbar({ dark, setDark }) {
           </span>
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-6">
+        <ul className="hidden lg:flex items-center gap-5">
           {NAV_LINKS.slice(1).map(({ to, ar, en }) => (
             <li key={to}>
               <NavLink

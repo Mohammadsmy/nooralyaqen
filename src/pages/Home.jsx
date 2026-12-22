@@ -48,8 +48,8 @@ export default function Home() {
   useEffect(() => { if (place) setPicking(false) }, [place])
 
   const timings = data?.timings
-  const sky = SKY[skyPhase(timings, now)]
-  const next = timings ? getNextPrayer(timings) : null
+  const sky = SKY[skyPhase(data, now)]
+  const next = data ? getNextPrayer(data, now) : null
   const companion = companionOfDay(now)
   const label = quoteLabel(companion)
 

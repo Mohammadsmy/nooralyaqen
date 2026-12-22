@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /isra-miraj/admin
+Disallow: /card-image
+
+Sitemap: https://nooralyaqen.vercel.app/sitemap.xml

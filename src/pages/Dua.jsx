@@ -25,14 +25,14 @@ const DUAS = [
     arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
     transliteration: 'Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la ilaha illallahu wahdahu la sharika lah',
     en: 'We have entered the morning and the whole kingdom of Allah has also entered the morning. All praise is for Allah. None has the right to be worshipped except Allah, alone, without partner.',
-    source: 'Abu Dawud',
+    source: 'Muslim 2723',
   },
   {
     id: 2, category: 'morning',
     arabic: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',
     transliteration: "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur",
     en: 'O Allah, by Your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.',
-    source: 'Tirmidhi',
+    source: 'Abu Dawud 5068',
   },
   {
     id: 3, category: 'morning',
@@ -47,7 +47,7 @@ const DUAS = [
     arabic: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
     transliteration: 'Amsayna wa amsal-mulku lillah, walhamdu lillah, la ilaha illallahu wahdahu la sharika lah',
     en: 'We have entered the evening and the whole kingdom of Allah has also entered the evening. All praise is for Allah. None has the right to be worshipped except Allah, alone, without partner.',
-    source: 'Abu Dawud',
+    source: 'Muslim 2723',
   },
   {
     id: 5, category: 'evening',
@@ -73,10 +73,10 @@ const DUAS = [
   },
   {
     id: 8, category: 'salah',
-    arabic: 'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي',
-    transliteration: "Allahumma inni zalamtu nafsi zulman kathiran, wa la yaghfirudh-dhunuba illa ant, faghfir li maghfiratan min 'indika warhamni",
-    en: 'O Allah, I have greatly wronged myself and no one forgives sins but You. So grant me forgiveness and have mercy on me.',
-    source: 'Bukhari & Muslim',
+    arabic: 'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ',
+    transliteration: "Allahumma inni zalamtu nafsi zulman kathiran, wa la yaghfirudh-dhunuba illa ant, faghfir li maghfiratan min 'indika warhamni, innaka antal-ghafurur-rahim",
+    en: 'O Allah, I have greatly wronged myself and no one forgives sins but You. So grant me forgiveness and have mercy on me. Indeed, You are the Forgiving, the Merciful.',
+    source: 'Bukhari 6326',
   },
   // FOOD
   {
@@ -91,14 +91,14 @@ const DUAS = [
     arabic: 'اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْرًا مِنْهُ',
     transliteration: 'Allahumma barik lana fihi wa at\'imna khayran minh',
     en: 'O Allah, bless it for us and provide us with better than it.',
-    source: 'Tirmidhi — after drinking milk',
+    source: 'Abu Dawud 3730 & Tirmidhi 3455 — after eating',
   },
   {
     id: 11, category: 'food',
-    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',
-    transliteration: "Alhamdulillahil-ladhi at'amana wa saqana wa ja'alana muslimin",
-    en: 'All praise is for Allah who fed us, gave us drink, and made us Muslims.',
-    source: 'Abu Dawud & Tirmidhi',
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',
+    transliteration: "Alhamdulillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah",
+    en: 'All praise is for Allah who fed me this and provided it for me without any might or power on my part.',
+    source: 'Tirmidhi 3458 — after eating',
   },
   // SLEEP
   {
@@ -113,14 +113,14 @@ const DUAS = [
     arabic: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',
     transliteration: "Allahumma qini 'adhabaka yawma tab'athu 'ibadak",
     en: 'O Allah, protect me from Your punishment on the day You resurrect Your servants.',
-    source: 'Abu Dawud & Tirmidhi',
+    source: 'Abu Dawud 5045 — three times',
   },
   {
-    id: 14, category: 'sleep',
+    id: 14, category: 'general',
     arabic: 'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ',
     transliteration: 'Subhanakallahumma wa bihamdika, ashhadu an la ilaha illa ant, astaghfiruka wa atubu ilayk',
     en: 'Glory be to You O Allah, and praise be to You. I bear witness that there is no god but You. I seek Your forgiveness and repent to You.',
-    source: 'Muslim',
+    source: 'Abu Dawud 4859 & Tirmidhi 3433 — when leaving a gathering',
   },
   // TRAVEL
   {
@@ -180,7 +180,7 @@ const DUAS = [
     arabic: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ',
     transliteration: "Rabbigh-fir li wa tub 'alayya innaka antat-tawwabur-rahim",
     en: 'My Lord, forgive me and accept my repentance. Indeed You are the Accepting of repentance, the Merciful.',
-    source: 'Abu Dawud & Tirmidhi',
+    source: 'Abu Dawud 1516',
   },
   {
     id: 23, category: 'forgive',
@@ -224,14 +224,14 @@ const DUAS = [
     arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',
     transliteration: "Allahumma inni as'alukal-'afiyata fid-dunya wal-akhirah",
     en: 'O Allah, I ask You for well-being in this world and the Hereafter.',
-    source: 'Abu Dawud',
+    source: 'Abu Dawud 5074',
   },
   {
     id: 29, category: 'general',
     arabic: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
     transliteration: "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik",
     en: 'O Allah, help me to remember You, to give thanks to You, and to worship You well.',
-    source: 'Abu Dawud & Ahmad',
+    source: 'Abu Dawud 1522',
   },
   {
     id: 30, category: 'general',

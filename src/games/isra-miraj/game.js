@@ -152,7 +152,10 @@ export function mountGame(root, board) {
           const id = await board.submit({ playerKey: p.pid, name: p.name, total: t, done: doneCount(p) })
           if (id) { p.rowId = id; myRowIds.add(id) }
           p.sent = t; p.sentName = p.name; save()
-        } catch (e) { queuePush(8000); break }    // rate limit or offline: try again shortly
+        } catch (e) {
+          if (/too many players/.test(e?.message)) continue    // this player is refused: go on with the next
+          queuePush(8000); break    // rate limit or offline: try again shortly
+        }
       }
     } finally { pushing = false }
     refresh()
