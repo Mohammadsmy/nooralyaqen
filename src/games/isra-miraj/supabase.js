@@ -1,10 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Public values: the anon key is meant to be shipped to browsers (RLS and the
-// submit_score function protect the data). Env vars override the defaults.
-const URL = import.meta.env.VITE_SUPABASE_URL || 'https://vmegfvckwcczgwnmopmz.supabase.co'
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtZWdmdmNrd2Njemd3bm1vcG16Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTQ5NjcsImV4cCI6MjExMzI3MDk2N30.J7sWXNHpTaaC2_w1G2B6QpM3IlYen8mmsrNc-eHzbQE'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config'
+
+// Env vars override the shared defaults.
+const URL = import.meta.env.VITE_SUPABASE_URL || SUPABASE_URL
+const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY
 
 export const configured = Boolean(URL && KEY)
 

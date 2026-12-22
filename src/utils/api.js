@@ -44,15 +44,10 @@ export const quranApi = {
 
 // Aladhan Prayer Times API
 export const aladhanApi = {
-  getPrayerTimes: (lat, lon, date, method = 5) => {
-    const d = date || new Date()
-    const dateStr = `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`
-    // method=5: Egyptian General Authority of Survey (matches Lebanon/Levant region)
-    const tz = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)
-    return get(
-      `${ALADHAN_BASE}/timings/${dateStr}?latitude=${lat}&longitude=${lon}&method=${method}&timezonestring=${tz}`
-    )
-  },
+  // day: 'DD-MM-YYYY'. The times come back in the place's own time zone (data.meta.timezone).
+  // method=5: Egyptian General Authority of Survey (matches Lebanon/Levant region)
+  getPrayerTimes: (lat, lon, day, method = 5) =>
+    get(`${ALADHAN_BASE}/timings/${day}?latitude=${lat}&longitude=${lon}&method=${method}`),
 
   getQibla: (lat, lon) => get(`${ALADHAN_BASE}/qibla/${lat}/${lon}`),
 }

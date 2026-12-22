@@ -16,7 +16,8 @@ export default function PrayerTimes() {
   const [picking, setPicking] = useState(false)
   useEffect(() => { if (place) setPicking(false) }, [place])
 
-  const next = data?.timings ? getNextPrayer(data.timings) : null
+  const next = data ? getNextPrayer(data, now) : null
+  const elsewhere = data && data.meta.timezone !== Intl.DateTimeFormat().resolvedOptions().timeZone
   const countdown = next ? Math.max(0, Math.floor((next.date - now) / 1000)) : 0
 
   return (
@@ -84,6 +85,10 @@ export default function PrayerTimes() {
               )
             })}
           </ul>
+
+          {elsewhere && (
+            <p className="mt-6 text-stone-700 dark:text-stone-300">Times are in {place.name}’s local time ({data.meta.timezone.replace(/_/g, ' ')}).</p>
+          )}
 
           <dl className="mt-10 grid gap-6 sm:grid-cols-3 text-base">
             <div>

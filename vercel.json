@@ -2,8 +2,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/isra-miraj", "destination": "/isra-miraj.html" },
+    { "source": "/:page(quran|prayer-times|qibla|tasbeeh|adhkar|dua|sahaba|card-image)", "destination": "/index.html" },
+    { "source": "/quran/:surah", "destination": "/index.html" },
+    { "source": "/isra-miraj/admin", "destination": "/index.html" }
   ],
   "crons": [
     { "path": "/api/isra-keepalive", "schedule": "0 6 * * *" }

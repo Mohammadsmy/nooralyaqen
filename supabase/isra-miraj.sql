@@ -89,20 +89,21 @@ begin
   -- Total: clamp to what the stations played can really give (max 1460).
   v_total := least(greatest(coalesce(p_total, 0), 0), 1460, v_done * 315);
 
-  -- Rate limits: one submission every 5 s per device, 40 an hour per device,
-  -- 120 an hour per IP address, at most 12 players per device.
+  -- Rate limits: one submission every 5 s per device, 240 an hour per device,
+  -- 1500 an hour per IP address (a whole group of children shares one Wi-Fi),
+  -- at most 40 players per device.
   v_ip := split_part(coalesce(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ''), ',', 1);
   if exists (select 1 from score_submits where owner = p_device and at > now() - interval '5 seconds') then
     raise exception 'too many submissions' using errcode = 'P0429';
   end if;
-  if (select count(*) from score_submits where owner = p_device and at > now() - interval '1 hour') >= 40 then
+  if (select count(*) from score_submits where owner = p_device and at > now() - interval '1 hour') >= 240 then
     raise exception 'too many submissions' using errcode = 'P0429';
   end if;
-  if v_ip <> '' and (select count(*) from score_submits where ip = v_ip and at > now() - interval '1 hour') >= 120 then
+  if v_ip <> '' and (select count(*) from score_submits where ip = v_ip and at > now() - interval '1 hour') >= 1500 then
     raise exception 'too many submissions' using errcode = 'P0429';
   end if;
   if not exists (select 1 from scores where owner = p_device and player_key = p_player_key)
-     and (select count(*) from scores where owner = p_device) >= 12 then
+     and (select count(*) from scores where owner = p_device) >= 40 then
     raise exception 'too many players on this device' using errcode = 'P0429';
   end if;
 
